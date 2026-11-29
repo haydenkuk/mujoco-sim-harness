@@ -9,7 +9,7 @@ from src.profiler import SimulationProfiler, ProfileMetrics
 # timestep = 0.002 seconds = 500 ticks per simulated second
 # qpos = current position
 # qvel = current velocity
-# xfrc_applied = pushing force
+# xfrc_applied = pushing/twisting force
 
 class HeadlessSimulator:
   
@@ -18,8 +18,8 @@ class HeadlessSimulator:
     self.model = mujoco.MjModel.from_xml_path(self.xml_path)
     self.data = mujoco.MjData(self.model)
     self.profiler = SimulationProfiler()
-    
-  
+
+
   @property
   def root_body_name(self) -> str:
     for body_id in range(1, self.model.nbody):

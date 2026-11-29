@@ -97,7 +97,7 @@ class TelemetryAnalyzer:
         w, x, y, z = quat_wxyz[:, 0], quat_wxyz[:, 1], quat_wxyz[:, 2], quat_wxyz[:, 3]
         cos_tilt = np.clip(1.0 - 2.0 * (x**2 + y**2), -1.0, 1.0)
         return np.degrees(np.arccos(cos_tilt))
-    
+
 
     def evaluate(
         self,

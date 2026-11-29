@@ -24,7 +24,6 @@ def test_actuator_sinusoidal_tracking(sim, artifact_dir):
     raw_log, perf = sim.run_episode(
         duration_s=2.5,
         control_fn=sine_wave_controller,
-        
     )
     analyzer = TelemetryAnalyzer(sim.model)
     report = analyzer.evaluate(
