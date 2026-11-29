@@ -1,0 +1,121 @@
+{
+  "scenario_name": "actuator_step_response",
+  "duration_s": 2.0,
+  "num_steps": 1000,
+  "fell_over": true,
+  "min_base_height_m": 0.3437,
+  "max_tilt_deg": 54.6,
+  "total_mechanical_energy_j": 99.0744,
+  "mean_tracking_rmse": 0.05306,
+  "max_saturation_ratio": 0.0,
+  "joints": {
+    "fl_hx": {
+      "name": "fl_hx",
+      "rmse_error": 0.02861,
+      "max_abs_error": 0.19573,
+      "peak_torque": 99.3139,
+      "rms_torque": 4.9849,
+      "saturation_ratio": 0.0,
+      "mechanical_energy_j": 0.9439
+    },
+    "fl_hy": {
+      "name": "fl_hy",
+      "rmse_error": 0.06988,
+      "max_abs_error": 0.20278,
+      "peak_torque": 101.2243,
+      "rms_torque": 33.2019,
+      "saturation_ratio": 0.0,
+      "mechanical_energy_j": 13.5443
+    },
+    "fl_kn": {
+      "name": "fl_kn",
+      "rmse_error": 0.05296,
+      "max_abs_error": 0.25935,
+      "peak_torque": 129.9842,
+      "rms_torque": 19.8919,
+      "saturation_ratio": 0.0,
+      "mechanical_energy_j": 7.6491
+    },
+    "fr_hx": {
+      "name": "fr_hx",
+      "rmse_error": 0.0309,
+      "max_abs_error": 0.19868,
+      "peak_torque": 100.797,
+      "rms_torque": 8.0038,
+      "saturation_ratio": 0.0,
+      "mechanical_energy_j": 1.6166
+    },
+    "fr_hy": {
+      "name": "fr_hy",
+      "rmse_error": 0.12847,
+      "max_abs_error": 0.20426,
+      "peak_torque": 102.9609,
+      "rms_torque": 66.4081,
+      "saturation_ratio": 0.0,
+      "mechanical_energy_j": 30.93
+    },
+    "fr_kn": {
+      "name": "fr_kn",
+      "rmse_error": 0.05283,
+      "max_abs_error": 0.25862,
+      "peak_torque": 129.7831,
+      "rms_torque": 20.726,
+      "saturation_ratio": 0.0,
+      "mechanical_energy_j": 7.577
+    },
+    "hl_hx": {
+      "name": "hl_hx",
+      "rmse_error": 0.02729,
+      "max_abs_error": 0.19549,
+      "peak_torque": 99.3454,
+      "rms_torque": 4.407,
+      "saturation_ratio": 0.0,
+      "mechanical_energy_j": 1.5696
+    },
+    "hl_hy": {
+      "name": "hl_hy",
+      "rmse_error": 0.03901,
+      "max_abs_error": 0.20011,
+      "peak_torque": 100.7774,
+      "rms_torque": 10.3694,
+      "saturation_ratio": 0.0,
+      "mechanical_energy_j": 4.4985
+    },
+    "hl_kn": {
+      "name": "hl_kn",
+      "rmse_error": 0.07109,
+      "max_abs_error": 0.27276,
+      "peak_torque": 155.0819,
+      "rms_torque": 29.0308,
+      "saturation_ratio": 0.0,
+      "mechanical_energy_j": 13.015
+    },
+    "hr_hx": {
+      "name": "hr_hx",
+      "rmse_error": 0.02999,
+      "max_abs_error": 0.19969,
+      "peak_torque": 100.7119,
+      "rms_torque": 4.5357,
+      "saturation_ratio": 0.0,
+      "mechanical_energy_j": 1.1158
+    },
+    "hr_hy": {
+      "name": "hr_hy",
+      "rmse_error": 0.04062,
+      "max_abs_error": 0.20227,
+      "peak_torque": 100.9901,
+      "rms_torque": 11.5375,
+      "saturation_ratio": 0.0,
+      "mechanical_energy_j": 5.2621
+    },
+    "hr_kn": {
+      "name": "hr_kn",
+      "rmse_error": 0.06507,
+      "max_abs_error": 0.26248,
+      "peak_torque": 130.5392,
+      "rms_torque": 24.73,
+      "saturation_ratio": 0.0,
+      "mechanical_energy_j": 11.3525
+    }
+  }
+}

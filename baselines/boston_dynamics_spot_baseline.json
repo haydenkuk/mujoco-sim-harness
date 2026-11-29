@@ -1,0 +1,6 @@
+{
+  "min_base_height_m": 0.4106,
+  "max_tilt_deg": 2.72,
+  "mean_tracking_rmse": 0.04928,
+  "total_mechanical_energy_j": 135.1472
+}
