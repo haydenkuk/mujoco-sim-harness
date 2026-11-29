@@ -88,3 +88,34 @@ def test_telemetry_and_rtf_regression(sim, artifact_dir):
     assert report.total_mechanical_energy_j == pytest.approx(
         expected["total_mechanical_energy_j"], rel=0.15, abs=0.5,
     )
+
+
+def test_lateral_impulse_recovery(sim, artifact_dir):
+    robot_name = Path(sim.xml_path).parent.name
+    worker_id = os.getenv("PYTEST_XDIST_WORKER", "master")
+    root_body = sim.root_body_name
+    
+    def _lateral_push(simulator, sim_t: float) -> None:
+        if 0.5 <= sim_t <= 0.7:
+            simulator.apply_external_wrench(
+                body_name=root_body,
+                force=np.array([0.0, 50.0, 0.0]),
+            )
+        else:
+            simulator.clear_external_wrenches()
+    
+    raw_log, _ = sim.run_episode(
+        duration_s=2.0,
+        control_fn=_reference_policy,
+        perturbation_fn=_lateral_push,
+    )
+    analyzer = TelemetryAnalyzer(sim.model)
+    report = analyzer.evaluate(
+        scenario_name=f"{robot_name}_lateral_push",
+        raw_log=raw_log
+    )
+    report.save_json(artifact_dir / f"{robot_name}_lateral_push_{worker_id}")
+    assert not report.fell_over, (
+        f"Robot fell under lateral push (min_z={report.min_base_height_m})m, "
+        f"max_title={report.max_tilt_deg} deg"
+    )
