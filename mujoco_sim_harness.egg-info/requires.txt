@@ -1,0 +1,5 @@
+mujoco
+numpy
+psutil
+pytest
+pytest-xdist

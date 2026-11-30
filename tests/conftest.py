@@ -7,8 +7,8 @@ from pathlib import Path
 from src.simulator import HeadlessSimulator
 
 
-DEFAULT_MODEL_PATH = Path("models/unitree_go2/scene.xml")
-
+ROOT_PATH = Path(__file__).resolve().parents[1]
+DEFAULT_MODEL_PATH = ROOT_PATH / "assets" / "mujoco_menagerie" / "boston_dynamics_spot" / "scene.xml"
 
 
 @pytest.fixture(scope="function")

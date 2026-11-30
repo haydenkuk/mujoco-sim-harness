@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mujoco-sim-harness"
+version = "0.1.0"
+description = "Headless MuJoCo simulation and telemetry regression test harness"
+requires-python = ">=3.11"
+dependencies = [
+    "mujoco",
+    "numpy",
+    "psutil",
+    "pytest",
+    "pytest-xdist",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*", "tests*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-n auto -v --tb=short"

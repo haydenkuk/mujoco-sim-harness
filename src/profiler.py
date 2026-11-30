@@ -12,6 +12,7 @@ class ProfileMetrics:
   sim_time_s: float = 0.0
   rtf: float = 0.0
   peak_rss_mb: float = 0.0
+  peak_sim_rss_mb: float = 0.0
   cpu_percent: float = 0.0
   step_latencies_ms: list[float] = field(default_factory=list)
   
@@ -32,12 +33,14 @@ class SimulationProfiler:
     self._start_wall = 0.0
     self._step_start = 0.0
     self.metrics = ProfileMetrics()
+    self.model_rss_mb = 0.0
     
     
   def start(self) -> None:
     self.metrics = ProfileMetrics()
     self.process.cpu_percent(interval=None)
     self._start_wall = time.perf_counter()
+    self.model_rss_mb = self.process.memory_info().rss / (1024 * 1024)
     
   
   def begin_step(self) -> None:
@@ -50,6 +53,9 @@ class SimulationProfiler:
     rss_mb = self.process.memory_info().rss / (1024 * 1024)
     if rss_mb > self.metrics.peak_rss_mb:
       self.metrics.peak_rss_mb = rss_mb
+      
+    sim_rss_mb = rss_mb - self.model_rss_mb
+    self.metrics.peak_sim_rss_mb = sim_rss_mb
     
   
   def stop(self, total_sim_time_s: float) -> ProfileMetrics:

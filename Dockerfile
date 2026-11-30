@@ -3,7 +3,8 @@ FROM python:3.11-slim
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     MUJOCO_GL=osmesa \
-    MUJOCO_MODEL_PATH=/app/models/boston_dynamics_spot/scene.xml
+    MUJOCO_MODEL_PATH=/app/models/boston_dynamics_spot/scene.xml \
+    RECORD_VIDEO=1
 
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -26,10 +27,11 @@ RUN git clone --depth 1 --filter=blob:none --sparse https://github.com/google-de
     cp -r boston_dynamics_spot unitree_go2 /app/models/ && \
     rm -rf /tmp/menagerie
 
-
+COPY pyproject.toml .
 COPY src/ ./src/
 COPY tests/ ./tests/
-COPY pytest.ini .
+
+RUN pip install --no-cache-dir -e .
 
 RUN mkdir -p /app/baselines /app/artifacts
 

@@ -1,9 +1,25 @@
+import os
 import mujoco
 import numpy as np
 import pytest
 
 
 from src.telemetry import TelemetryAnalyzer
+from pathlib import Path
+from src.renderer import render_trajectory_video
+
+
+record: str | None = os.getenv("RECORD_VIDEO")
+worker_id = os.getenv("PYTEST_XDIST_WORKER", "master")
+
+
+def _video_path(
+    artifact_dir: Path,
+    robot_name: str,
+    scenario_name: str,
+    worker_id: str
+) -> Path:
+    return artifact_dir / f"{robot_name}_{scenario_name}_{worker_id}.mp4"
 
 
 def standing_pd_controller(model, data, sim_t: float) -> np.ndarray:
@@ -40,6 +56,8 @@ def test_external_wrench_recovery(
     push_duration_s: float,
 ):
     target_body = sim.root_body_name
+    robot_name = Path(sim.xml_path).parent.name
+    
     def perturbation_hook(simulator, sim_t: float):
         if push_start_s <= sim_t <= (push_start_s + push_duration_s):
             simulator.apply_external_wrench(
@@ -56,7 +74,7 @@ def test_external_wrench_recovery(
     )
     analyzer = TelemetryAnalyzer(
         sim.model,
-        min_valid_base_z=0.20,
+        min_valid_base_z=0.35,
         max_tilt_deg=40.0,
     )
     report = analyzer.evaluate(
@@ -64,6 +82,18 @@ def test_external_wrench_recovery(
         raw_log=raw_log,
     )
     report.save_json(artifact_dir / f"{scenario_name}_telemetry.json")
+    
+    if record == "1" or report.fell_over:
+        render_trajectory_video(
+            xml_path=sim.xml_path,
+            telemetry_log=raw_log,
+            output_path=_video_path(
+                artifact_dir,
+                robot_name,
+                scenario_name,
+                worker_id,
+            ),
+        )
 
     assert not report.fell_over, (
         f"[{scenario_name}] Robot fell! min_z={report.min_base_height_m}m, "
@@ -77,6 +107,7 @@ def test_external_wrench_recovery(
     
 
 def test_low_friction_surface_slip(sim, artifact_dir):
+    robot_name = Path(sim.xml_path).parent.name
     floor_geom_id = _find_floor_geom_id(sim.model)
     original_friction = sim.model.geom_friction[floor_geom_id].copy()
     
@@ -105,5 +136,17 @@ def test_low_friction_surface_slip(sim, artifact_dir):
         raw_log=raw_log,
     )
     report.save_json(artifact_dir / "low_friction_slip_telemetry.json")
+    
+    if record == "1" or report.fell_over:
+        render_trajectory_video(
+            xml_path=sim.xml_path,
+            telemetry_log=raw_log,
+            output_path=_video_path(
+                artifact_dir,
+                robot_name,
+                scenario_name="low_friction_surface_slip",
+                worker_id=worker_id,
+            )
+        )
     assert not report.fell_over
     assert perf.rtf >= 1.0

@@ -1,5 +1,6 @@
 import mujoco
 import numpy as np
+import imageio.v2 as imageio
 
 
 from pathlib import Path
@@ -83,7 +84,7 @@ class HeadlessSimulator:
       self.profiler.begin_step()
       mujoco.mj_step(self.model, self.data)
       self.profiler.end_step()
-      
+
       telemetry_log.append({
         "time": self.data.time,
         "qpos": self.data.qpos.copy(),
@@ -91,7 +92,7 @@ class HeadlessSimulator:
         "ctrl": self.data.ctrl.copy(),
         "actuator_force": self.data.actuator_force.copy(),
       })
-      
+        
     elapsed_sim_t = self.data.time - start_sim_t
     metrics = self.profiler.stop(total_sim_time_s=elapsed_sim_t)
     return telemetry_log, metrics

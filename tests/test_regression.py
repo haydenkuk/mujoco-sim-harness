@@ -4,6 +4,7 @@ import numpy as np
 import pytest
 
 from pathlib import Path
+from src.renderer import render_trajectory_video
 from src.telemetry import TelemetryAnalyzer
 
 
@@ -61,11 +62,11 @@ def test_telemetry_and_rtf_regression(sim, artifact_dir):
         scenario_name=f"{robot_name}_regression",
         raw_log=raw_log,
     )
-    report.save_json(artifact_dir / f"{robot_name}_regression_{worker_id}")
+    report.save_json(artifact_dir / f"{robot_name}_regression_{worker_id}.json")
     
     assert perf.rtf >= 1.0, f"RTF regression: {perf.rtf:.2f} < 1.0"
     assert perf.p99_step_ms < 2.0, f"Step latency p99 spike: {perf.p99_step_ms:.3f} ms"
-    assert perf.peak_rss_mb < 512.0, f"Memory regression: {perf.peak_rss_mb:.1f} MB"
+    assert perf.peak_sim_rss_mb < 50, f"Memory regression: {perf.peak_sim_rss_mb:.1f} MB"                                                                                   
     
     BASELINE_DIR.mkdir(parents=True, exist_ok=True)
     baseline_file = BASELINE_DIR / f"{robot_name}_baseline.json"
@@ -103,18 +104,27 @@ def test_lateral_impulse_recovery(sim, artifact_dir):
             )
         else:
             simulator.clear_external_wrenches()
-    
+
     raw_log, _ = sim.run_episode(
         duration_s=2.0,
         control_fn=_reference_policy,
         perturbation_fn=_lateral_push,
     )
+    
     analyzer = TelemetryAnalyzer(sim.model)
     report = analyzer.evaluate(
         scenario_name=f"{robot_name}_lateral_push",
         raw_log=raw_log
     )
     report.save_json(artifact_dir / f"{robot_name}_lateral_push_{worker_id}")
+    
+    if report.fell_over or os.getenv("RECORD_VIDEO") == "1":
+        render_trajectory_video(
+            xml_path=sim.xml_path,
+            telemetry_log=raw_log,
+            output_path=artifact_dir / f"{robot_name}_lateral_push_{worker_id}.mp4",
+        )
+
     assert not report.fell_over, (
         f"Robot fell under lateral push (min_z={report.min_base_height_m})m, "
         f"max_title={report.max_tilt_deg} deg"
